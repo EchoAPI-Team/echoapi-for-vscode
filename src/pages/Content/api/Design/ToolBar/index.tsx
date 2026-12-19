@@ -17,7 +17,7 @@ import { Button, IconFont } from '@/components/ui';
 import { Modal } from '@/components/ui/Modal';
 import useShare from '@/store/useShare';
 import { isEmpty, map } from 'lodash';
-import { handleEchoApiToOpenApi } from '@/utils/openApi';
+import { handleEchoApiToOpenApi } from '@/utils/openapi';
 import { fillInOpenApi } from '@/utils/apis';
 
 interface Props {

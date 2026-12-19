@@ -19,7 +19,7 @@ import { ToolBarContainer } from './style';
 import { openEnvPage } from '@/events/apis/env';
 import { IconFont } from '@/components/ui';
 import useShare from '@/store/useShare';
-import { handleOpenApiToEchoapi } from '@/utils/openApi';
+import { handleOpenApiToEchoapi } from '@/utils/openapi';
 import { ApisBaseRequestBody } from '@/types/apis/request';
 import { cloneDeep, isArray, isEmpty, isPlainObject, isString } from 'lodash';
 import { ApisBaseDataItem, ApiTypeMethod } from '@/types/apis/base';

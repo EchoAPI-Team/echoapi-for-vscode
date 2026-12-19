@@ -65,6 +65,12 @@
     "configuration": {
       "title": "EchoAPI Settings",
       "properties": {
+        "echoapi.websocket.maxFrameSizeMiB": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "default": null,
+          "description": "Maximum incoming WebSocket frame size in MiB. Leave unset to use the WebSocket client default. Reconnect to apply. The request's message size limit is configured separately."
+        },
         "echoapi.documentServicePort": {
           "type": "number",
           "default": 3000,
