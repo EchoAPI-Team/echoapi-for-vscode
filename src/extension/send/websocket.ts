@@ -69,7 +69,16 @@ export const wsConnect = async (data: { option: any, target: Websocket2DetailsDa
 
     websocketStore[global_target_id] = client;
 
-    const wsResponse = await client.connect();
+    const frameSizeMiB = vscode.workspace.getConfiguration('echoapi.websocket')
+      .get<number | null>('maxFrameSizeMiB');
+
+    // websocket-client-pro creates its client synchronously. The transport reads
+    // this config when the HTTP upgrade completes, before receiving any frames.
+    const connecting = client.connect();
+    if (typeof frameSizeMiB === 'number' && Number.isSafeInteger(frameSizeMiB) && frameSizeMiB > 0 && client.client?.config) {
+      client.client.config.maxReceivedFrameSize = frameSizeMiB * 1024 * 1024;
+    }
+    const wsResponse = await connecting;
 
     if (openedPanels?.[target?.target_id] && websocketStore[target?.target_id]) {
       openedPanels[target?.target_id]?.webview.postMessage({

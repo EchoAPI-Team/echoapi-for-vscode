@@ -19,7 +19,7 @@ import { Modal } from '@/components/ui/Modal';
 import { RequestBodyProps } from './types';
 import { RequestBodyContainer } from './style';
 import { Button, IconFont } from '@/components/ui';
-import { handleOpenApiToEchoapi } from '@/utils/openApi';
+import { handleOpenApiToEchoapi } from '@/utils/openapi';
 import { fillInOpenApi } from '@/utils/apis';
 import autoJsonFaker from 'auto-json-faker'
 import { ApisBaseDataItem } from '@/types/apis/base';
